@@ -41,7 +41,11 @@ Unblock-File -LiteralPath 'C:\путь\к\deepseek-tariff-indicator-1.1.0.zip'
 dsh plugin --profile desktop add github:fuzzydevil/dsh-deepseek-tariff-indicator
 ```
 
-### Через интерфейс
+Через интерфейс: **Plugins → Add plugin** → вставить `github:fuzzydevil/dsh-deepseek-tariff-indicator` → **Install**.
+
+Если плагин раньше ставился из архива или локальной папки, сначала удалите его в **Plugins → Удалить**: иначе DSH может продолжать искать старую папку и выдать ошибку `ENOENT` на `...\Downloads\...\index.js`.
+
+### Из архива
 
 1. Распакуйте архив с плагином в удобную папку.
 2. Откройте в DSH раздел **Plugins** → **Add plugin**.
@@ -63,6 +67,15 @@ dsh plugin --profile desktop add ./deepseek-tariff-indicator-1.1.0.tgz
 ```
 
 После установки откройте чат с активным DeepSeek-провайдером — индикатор появится в нижней строке. Если интерфейс не обновился сразу, перезапустите DSH.
+
+### Если при включении ошибка ENOENT со старым путём
+
+Обычно это остаток установки из архива: DSH ищет файлы в старой папке (`...\Downloads\...\deepseek-tariff-indicator-1.0.0\...`), которой уже нет. Удалите плагин в **Plugins → Удалить** и установите заново с GitHub. Если удаление из интерфейса не срабатывает, выполните в терминале с доступной командой `dsh`:
+
+```powershell
+dsh plugin --profile desktop remove @local/deepseek-tariff-indicator
+dsh plugin --profile desktop add github:fuzzydevil/dsh-deepseek-tariff-indicator
+```
 
 ## Расписание
 
