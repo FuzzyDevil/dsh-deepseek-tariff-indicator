@@ -1,0 +1,22 @@
+<svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="tariff-clock">
+      <circle cx="18" cy="18" r="11"/>
+    </clipPath>
+    <linearGradient id="tariff-red" x1="8" y1="7" x2="28" y2="17" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F07C78"/>
+      <stop offset="1" stop-color="#D95A55"/>
+    </linearGradient>
+    <linearGradient id="tariff-green" x1="8" y1="19" x2="28" y2="29" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#55C58F"/>
+      <stop offset="1" stop-color="#2E9F68"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#tariff-clock)">
+    <rect x="7" y="7" width="22" height="11" fill="url(#tariff-red)"/>
+    <rect x="7" y="18" width="22" height="11" fill="url(#tariff-green)"/>
+  </g>
+  <circle cx="18" cy="18" r="11" stroke="#3E58D6" stroke-width="1.6"/>
+  <path d="M18 11.5V18L22.5 20.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="18" cy="18" r="1.6" fill="#FFFFFF"/>
+</svg>

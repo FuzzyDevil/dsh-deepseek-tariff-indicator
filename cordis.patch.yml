@@ -1,0 +1,3 @@
+- insert:
+    - id: deepseek-tariff-indicator
+      name: '@local/deepseek-tariff-indicator'

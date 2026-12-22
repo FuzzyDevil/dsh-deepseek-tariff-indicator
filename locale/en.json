@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "DeepSeek tariff indicator",
+    "description": "Shows whether DeepSeek's peak or off-peak API tariff is active right now, with a red or green dot, a label, and a countdown to the next switch in the status line below the message composer, to the right of the context percentage. Peak prices are doubled; off-peak prices are half. Peak hours are Monday to Friday, 01:00–04:00 and 06:00–10:00 UTC, except Chinese public holidays. Hover the indicator for the next switch time and the schedule. Holiday exclusions follow the official 2026 and 2027 Chinese schedules; update the list when a new schedule is published.",
+    "detail": "docs/DETAIL.md"
+  }
+}
