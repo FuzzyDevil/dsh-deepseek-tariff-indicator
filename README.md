@@ -81,6 +81,20 @@ dsh plugin --profile desktop remove @local/deepseek-tariff-indicator
 dsh plugin --profile desktop add github:fuzzydevil/dsh-deepseek-tariff-indicator
 ```
 
+Если после удаления и новой установки ошибка всё ещё указывает на старую папку, полностью закройте DSH (включая значок в трее) и запустите снова. Если не помогло, проверьте, не осталась ли в профиле ссылка на старую папку. Профиль обычно `desktop`:
+
+```powershell
+$p = Join-Path $env:USERPROFILE '.dsh\profiles\desktop'
+Get-Item (Join-Path $p 'node_modules\@local\deepseek-tariff-indicator') -ErrorAction SilentlyContinue |
+  Select-Object LinkType, Target
+```
+
+Если в `Target` указан старый путь из `Downloads\Telegram Desktop\...`, удалите только эту ссылку и установите плагин заново:
+
+```powershell
+cmd /c rmdir "$env:USERPROFILE\.dsh\profiles\desktop\node_modules\@local\deepseek-tariff-indicator"
+```
+
 ## Расписание
 
 Пиковые часы: понедельник–пятница, 09:00–12:00 и 14:00–18:00 по UTC+8 (Пекин; для Иркутска это то же местное время), кроме государственных праздников Китая. Всё остальное время, включая выходные и праздники, — дешёвый тариф.
