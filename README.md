@@ -43,6 +43,10 @@ dsh plugin --profile desktop add github:fuzzydevil/dsh-deepseek-tariff-indicator
 
 Через интерфейс: **Plugins → Add plugin** → вставить `github:fuzzydevil/dsh-deepseek-tariff-indicator` → **Install**.
 
+Для установки с GitHub на Windows нужен установленный Git: в PowerShell должна работать команда `git --version`. Если Git не установлен, установка падает с ошибкой вида `ERR_PNPM_GIT_RESOLVE_FAILED` / «...не является внутренней или внешней командой...». Установите Git for Windows, полностью закройте и снова откройте DSH, затем повторите установку.
+
+Если установить Git нельзя, используйте `.zip`: распакуйте его в постоянную папку и укажите в **Add plugin** абсолютный путь к папке `deepseek-tariff-indicator` (внутри должен лежать `package.json`). Эту папку нельзя удалять или перемещать — DSH будет ссылаться на неё.
+
 Если плагин раньше ставился из архива или локальной папки, сначала удалите его в **Plugins → Удалить**: иначе DSH может продолжать искать старую папку и выдать ошибку `ENOENT` на `...\Downloads\...\index.js`.
 
 ### Из архива
