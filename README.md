@@ -1,87 +1,87 @@
-# Индикатор тарифа DeepSeek для DSH
+# DeepSeek tariff indicator for DSH
 
-Плагин для DeepSeek Harness показывает в строке под полем ввода, справа от процента заполнения контекста, какой тариф DeepSeek API действует сейчас, и обратный отсчёт до его смены:
+[English](README.md) | [Русский](README.ru.md)
 
-- красная точка и «Тариф: пик» — пиковые часы, цена ×2;
-- зелёная точка и «Тариф: вне пика» — дешёвый тариф, цена −50%.
+A plugin for DeepSeek Harness that shows, in the row below the message composer and to the right of the context-usage percentage, which DeepSeek API tariff is active and the countdown to its change:
 
-Рядом с подписью показывается таймер вида «до смены 00:15:33». При наведении курсора появляется подсказка со временем следующей смены тарифа и расписанием. На узком экране подпись сокращается до «Пик» / «Вне пика».
+- red dot and "Tariff: peak" — peak hours, price ×2;
+- green dot and "Tariff: off-peak" — cheap tariff, price −50%.
 
-## Требования
+Next to the label is a timer like "switches in 00:15:33". Hovering shows a tooltip with the time of the next tariff change and the schedule. On narrow screens the label is shortened to "Peak" / "Off-peak".
 
-DeepSeek Harness 0.3.x; плагин проверялся на 0.3.0-rc.2.
+## Requirements
 
-## Если Windows не даёт открыть архив
+DeepSeek Harness 0.3.x; the plugin was tested on 0.3.0-rc.2.
 
-Windows может пометить скачанный файл как пришедший из интернета. Тогда появится окно «Безопасность Windows» с сообщением «Эти файлы невозможно открыть».
+## If Windows will not open the archive
 
-1. Нажмите правой кнопкой по архиву → **Свойства**.
-2. Внизу вкладки **Общие** отметьте **Разблокировать** и нажмите **Применить** → **ОК**.
-3. Если файлы уже распакованы и Windows ругается на них, откройте PowerShell в папке плагина и выполните:
+Windows may mark a downloaded file as coming from the Internet. Then a Windows Security window appears with the message "These files cannot be opened."
+
+1. Right-click the archive → **Properties**.
+2. At the bottom of the **General** tab, tick **Unblock** and click **Apply** → **OK**.
+3. If the files are already extracted and Windows complains about them, open PowerShell in the plugin folder and run:
 
 ```powershell
 Get-ChildItem -Recurse | Unblock-File
 ```
 
-То же для одного архива:
+The same applies to a single archive:
 
 ```powershell
-Unblock-File -LiteralPath 'C:\путь\к\deepseek-tariff-indicator-1.1.0.zip'
+Unblock-File -LiteralPath 'C:\path\to\deepseek-tariff-indicator-1.1.0.zip'
 ```
 
-Для установки проще использовать `.zip`: он открывается штатным Проводником Windows. `.tgz` удобнее распаковывать через 7-Zip.
+Using `.zip` is easier for installation: Windows Explorer opens it. `.tgz` is more convenient to extract with 7-Zip.
 
-## Установка
+## Installation
 
-### С GitHub
-
-Если плагин уже выложен в репозиторий:
+### From GitHub
 
 ```sh
 dsh plugin --profile desktop add github:fuzzydevil/dsh-deepseek-tariff-indicator
 ```
 
-Через интерфейс: **Plugins → Add plugin** → вставить `github:fuzzydevil/dsh-deepseek-tariff-indicator` → **Install**.
+Or in the UI: **Plugins → Add plugin** → paste `github:fuzzydevil/dsh-deepseek-tariff-indicator` → **Install**.
 
-Для установки с GitHub на Windows нужен установленный Git: в PowerShell должна работать команда `git --version`. Если Git не установлен, установка падает с ошибкой вида `ERR_PNPM_GIT_RESOLVE_FAILED` / «...не является внутренней или внешней командой...». Установите Git for Windows, полностью закройте и снова откройте DSH, затем повторите установку.
+Installing from GitHub on Windows requires Git: the command `git --version` must work in PowerShell. If Git is not installed, installation fails with an error like `ERR_PNPM_GIT_RESOLVE_FAILED` / "... is not recognized as an internal or external command...". Install Git for Windows, completely close and reopen DSH, then retry installation.
 
-Если установить Git нельзя, используйте `.zip`: распакуйте его в постоянную папку и укажите в **Add plugin** абсолютный путь к папке `deepseek-tariff-indicator` (внутри должен лежать `package.json`). Эту папку нельзя удалять или перемещать — DSH будет ссылаться на неё.
+If Git cannot be installed, use the `.zip`: extract it into a permanent folder and specify the absolute path to the `deepseek-tariff-indicator` folder in **Add plugin** (it must contain `package.json`). Do not delete or move this folder — DSH links to it.
 
-Если плагин раньше ставился из архива или локальной папки, сначала удалите его в **Plugins → Удалить**: иначе DSH может продолжать искать старую папку и выдать ошибку `ENOENT` на `...\Downloads\...\index.js`.
+If the plugin was previously installed from an archive or a local folder, remove it first in **Plugins → Delete**: otherwise DSH may keep looking for the old folder and report an `ENOENT` error for `...\Downloads\...\index.js`.
 
-### Из архива
+### From an archive
 
-1. Распакуйте архив с плагином в удобную папку.
-2. Откройте в DSH раздел **Plugins** → **Add plugin**.
-3. Выберите папку `deepseek-tariff-indicator` (внутри неё должен лежать `package.json`).
-4. Если плагин не включился автоматически, включите его в списке установленных.
+1. Extract the plugin archive into a convenient folder.
+2. Open **Plugins** → **Add plugin** in DSH.
+3. Select the `deepseek-tariff-indicator` folder (it must contain `package.json`).
+4. If the plugin did not enable automatically, enable it in the installed list.
 
-### Через командную строку
+### Via the command line
 
-Из папки с распакованным плагином:
+From the extracted plugin folder:
 
 ```sh
 dsh plugin --profile desktop add ./deepseek-tariff-indicator
 ```
 
-Или из архива `.tgz`:
+Or from the `.tgz` archive:
 
 ```sh
 dsh plugin --profile desktop add ./deepseek-tariff-indicator-1.1.0.tgz
 ```
 
-После установки откройте чат с активным DeepSeek-провайдером — индикатор появится в нижней строке. Если интерфейс не обновился сразу, перезапустите DSH.
+After installation, open a chat with an active DeepSeek provider — the indicator appears in the bottom row. If the interface did not update immediately, restart DSH.
 
-### Если при включении ошибка ENOENT со старым путём
+### If enabling fails with an ENOENT error pointing to the old path
 
-Обычно это остаток установки из архива: DSH ищет файлы в старой папке (`...\Downloads\...\deepseek-tariff-indicator-1.0.0\...`), которой уже нет. Удалите плагин в **Plugins → Удалить** и установите заново с GitHub. Если удаление из интерфейса не срабатывает, выполните в терминале с доступной командой `dsh`:
+Usually this is a leftover from an archive installation: DSH looks for files in the old folder (`...\Downloads\...\deepseek-tariff-indicator-1.0.0\...`), which no longer exists. Delete the plugin in **Plugins → Delete** and reinstall it from GitHub. If deleting through the UI does not work, run the following in a terminal where the `dsh` command is available:
 
 ```powershell
 dsh plugin --profile desktop remove @local/deepseek-tariff-indicator
 dsh plugin --profile desktop add github:fuzzydevil/dsh-deepseek-tariff-indicator
 ```
 
-Если после удаления и новой установки ошибка всё ещё указывает на старую папку, полностью закройте DSH (включая значок в трее) и запустите снова. Если не помогло, проверьте, не осталась ли в профиле ссылка на старую папку. Профиль обычно `desktop`:
+If after removal and reinstalling the error still points to the old folder, completely close DSH (including the tray icon) and start it again. If that does not help, check whether a link to the old folder remains in the profile. The profile is usually `desktop`:
 
 ```powershell
 $p = Join-Path $env:USERPROFILE '.dsh\profiles\desktop'
@@ -89,18 +89,18 @@ Get-Item (Join-Path $p 'node_modules\@local\deepseek-tariff-indicator') -ErrorAc
   Select-Object LinkType, Target
 ```
 
-Если в `Target` указан старый путь из `Downloads\Telegram Desktop\...`, удалите только эту ссылку и установите плагин заново:
+If `Target` shows an old path from `Downloads\Telegram Desktop\...`, delete only that link and reinstall the plugin:
 
 ```powershell
 cmd /c rmdir "$env:USERPROFILE\.dsh\profiles\desktop\node_modules\@local\deepseek-tariff-indicator"
 ```
 
-## Расписание
+## Schedule
 
-Пиковые часы: понедельник–пятница, 09:00–12:00 и 14:00–18:00 по UTC+8 (Пекин; для Иркутска это то же местное время), кроме государственных праздников Китая. Всё остальное время, включая выходные и праздники, — дешёвый тариф.
+Peak hours: Monday–Friday, 09:00–12:00 and 14:00–18:00 UTC+8 (Beijing; for Irkutsk this is the same local time), except Chinese public holidays. All other times, including weekends and holidays, use the cheap tariff.
 
-Официальные праздники Китая на 2026 и 2027 годы уже зашиты в `client.js`. Когда появится график на следующий год, обновите массив `HOLIDAY_RANGES`.
+Official Chinese holidays for 2026 and 2027 are already built into `client.js`. When the schedule for the next year is published, update the `HOLIDAY_RANGES` array.
 
-## Как это устроено
+## How it works
 
-Плагин добавляет отдельную запись в слот `conversation.composer.dock` с CSS-порядком `order: 2`, поэтому она отображается после встроенного процента контекста. Локальные и английский/китайский тексты подключены через штатную локализацию DSH. Клиентских пакетов DSH плагин не импортирует — только `react`.
+The plugin adds a separate entry to the `conversation.composer.dock` slot with CSS order `order: 2`, so it is rendered after the built-in context percentage. Russian, English and Chinese texts are connected through DSH's built-in localization. The plugin imports no DSH client packages — only `react`.
