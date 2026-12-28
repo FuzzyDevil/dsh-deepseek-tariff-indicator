@@ -9,9 +9,18 @@
 
 Рядом с подписью показывается таймер вида «до смены 00:15:33». При наведении курсора появляется подсказка со временем следующей смены тарифа и расписанием. На узком экране подпись сокращается до «Пик» / «Вне пика».
 
+## Что нового в 1.2.0
+
+- Поддержка DeepSeek Harness 0.4.0-rc.1 (`engines.dsh` теперь `^0.4.0-rc.1`).
+- Слот `conversation.composer.dock`, регистрация локализации и адаптивные пропсы сверены с DSH 0.4.0-rc.1; индикатор тарифа и таймер работают как прежде.
+- Расписание тарифа, список праздников и поведение индикатора не менялись.
+- В 1.2.0 DeepSeek Harness 0.3.x больше не поддерживается; для неё остаётся версия 1.1.0.
+
+См. [CHANGELOG.md](CHANGELOG.md).
+
 ## Требования
 
-DeepSeek Harness 0.3.x; плагин проверялся на 0.3.0-rc.2.
+DeepSeek Harness 0.4.0-rc.1 или новее; плагин проверялся на 0.4.0-rc.1. Для DSH 0.3.x остаётся версия 1.1.0.
 
 ## Если Windows не даёт открыть архив
 
@@ -28,7 +37,7 @@ Get-ChildItem -Recurse | Unblock-File
 То же для одного архива:
 
 ```powershell
-Unblock-File -LiteralPath 'C:\путь\к\deepseek-tariff-indicator-1.1.0.zip'
+Unblock-File -LiteralPath 'C:\путь\к\deepseek-tariff-indicator-1.2.0.zip'
 ```
 
 Для установки проще использовать `.zip`: он открывается штатным Проводником Windows. `.tgz` удобнее распаковывать через 7-Zip.
@@ -69,7 +78,7 @@ dsh plugin --profile desktop add ./deepseek-tariff-indicator
 Или из архива `.tgz`:
 
 ```sh
-dsh plugin --profile desktop add ./deepseek-tariff-indicator-1.1.0.tgz
+dsh plugin --profile desktop add ./deepseek-tariff-indicator-1.2.0.tgz
 ```
 
 После установки откройте чат с активным DeepSeek-провайдером — индикатор появится в нижней строке. Если интерфейс не обновился сразу, перезапустите DSH.
@@ -96,6 +105,16 @@ Get-Item (Join-Path $p 'node_modules\@local\deepseek-tariff-indicator') -ErrorAc
 ```powershell
 cmd /c rmdir "$env:USERPROFILE\.dsh\profiles\desktop\node_modules\@local\deepseek-tariff-indicator"
 ```
+
+## Обновление
+
+- Плагин, установленный из npm-реестра, проверяется на странице **Plugins** в DSH и обновляется её кнопкой **Обновить**.
+- В DSH 0.4.0-rc.1 у плагина, установленного с GitHub или из локальной папки, на этой странице нет обновлений по версиям. Обновите его переустановкой с GitHub: откройте плагин в **Plugins**, удалите его, затем **Add plugin** с `github:fuzzydevil/dsh-deepseek-tariff-indicator`. Из командной строки:
+  ```sh
+  dsh plugin --profile desktop remove @local/deepseek-tariff-indicator
+  dsh plugin --profile desktop add github:fuzzydevil/dsh-deepseek-tariff-indicator
+  ```
+- Локальную копию обновите заменой файлов в папке, на которую ссылается профиль, и перезапуском DSH.
 
 ## Расписание
 

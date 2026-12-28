@@ -9,9 +9,18 @@ A plugin for DeepSeek Harness that shows, in the row below the message composer 
 
 Next to the label is a timer like "switches in 00:15:33". Hovering shows a tooltip with the time of the next tariff change and the schedule. On narrow screens the label is shortened to "Peak" / "Off-peak".
 
+## What's new in 1.2.0
+
+- Support for DeepSeek Harness 0.4.0-rc.1 (`engines.dsh` is now `^0.4.0-rc.1`).
+- Verified the composer dock slot, locale registration and responsive props against DSH 0.4.0-rc.1; the tariff indicator and countdown work as before.
+- No changes to the tariff schedule, holiday list or indicator behaviour.
+- DeepSeek Harness 0.3.x is no longer supported by 1.2.0; version 1.1.0 remains available for it.
+
+See [CHANGELOG.md](CHANGELOG.md).
+
 ## Requirements
 
-DeepSeek Harness 0.3.x; the plugin was tested on 0.3.0-rc.2.
+DeepSeek Harness 0.4.0-rc.1 or newer; the plugin was tested on 0.4.0-rc.1. Version 1.1.0 remains available for DSH 0.3.x.
 
 ## If Windows will not open the archive
 
@@ -28,7 +37,7 @@ Get-ChildItem -Recurse | Unblock-File
 The same applies to a single archive:
 
 ```powershell
-Unblock-File -LiteralPath 'C:\path\to\deepseek-tariff-indicator-1.1.0.zip'
+Unblock-File -LiteralPath 'C:\path\to\deepseek-tariff-indicator-1.2.0.zip'
 ```
 
 Using `.zip` is easier for installation: Windows Explorer opens it. `.tgz` is more convenient to extract with 7-Zip.
@@ -67,7 +76,7 @@ dsh plugin --profile desktop add ./deepseek-tariff-indicator
 Or from the `.tgz` archive:
 
 ```sh
-dsh plugin --profile desktop add ./deepseek-tariff-indicator-1.1.0.tgz
+dsh plugin --profile desktop add ./deepseek-tariff-indicator-1.2.0.tgz
 ```
 
 After installation, open a chat with an active DeepSeek provider — the indicator appears in the bottom row. If the interface did not update immediately, restart DSH.
@@ -94,6 +103,16 @@ If `Target` shows an old path from `Downloads\Telegram Desktop\...`, delete only
 ```powershell
 cmd /c rmdir "$env:USERPROFILE\.dsh\profiles\desktop\node_modules\@local\deepseek-tariff-indicator"
 ```
+
+## Updating
+
+- A plugin installed from the npm registry is checked on the DSH **Plugins** page and updated with its **Update** button.
+- In DSH 0.4.0-rc.1 a plugin installed from GitHub or from a local folder has no version updates on that page. Update it by reinstalling from GitHub: open the plugin in **Plugins**, remove it, then **Add plugin** with `github:fuzzydevil/dsh-deepseek-tariff-indicator`. From the command line:
+  ```sh
+  dsh plugin --profile desktop remove @local/deepseek-tariff-indicator
+  dsh plugin --profile desktop add github:fuzzydevil/dsh-deepseek-tariff-indicator
+  ```
+- To update the local-folder copy, replace the files in the folder the profile links to and restart DSH.
 
 ## Schedule
 

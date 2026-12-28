@@ -1,6 +1,6 @@
 {
   "name": "@local/deepseek-tariff-indicator",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "type": "module",
   "description": "Shows whether DeepSeek's peak or off-peak API tariff is active in the composer footer.",
@@ -10,7 +10,7 @@
     "url": "https://github.com/fuzzydevil/dsh-deepseek-tariff-indicator.git"
   },
   "engines": {
-    "dsh": "^0.3.0-rc.2"
+    "dsh": "^0.4.0-rc.1"
   },
   "exports": {
     ".": "./index.js",
@@ -18,7 +18,7 @@
     "./locale/*.json": "./locale/*.json",
     "./icon": "./icon.svg"
   },
-  "files": ["index.js", "client.js", "cordis.patch.yml", "locale/*.json", "docs", "icon.svg", "README.md", "README.ru.md"],
+  "files": ["index.js", "client.js", "cordis.patch.yml", "locale/*.json", "docs", "icon.svg", "README.md", "README.ru.md", "CHANGELOG.md"],
   "dsh": {
     "bundle": { "patch": "./cordis.patch.yml" },
     "client": {
